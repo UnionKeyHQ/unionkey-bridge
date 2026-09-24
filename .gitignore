@@ -1,0 +1,13 @@
+
+# installers and secret
+release/**/target
+release/**/output
+release/**/input_files/*
+
+# binary
+unionkeyd_*
+unionkey
+
+# misc garbage
+.DS_Store
+.vscode

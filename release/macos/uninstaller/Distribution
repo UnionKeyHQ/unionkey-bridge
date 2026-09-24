@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="1">
+  <!--displayed in the header-->
+  <title>UnionKey Bridge</title>
+  <!--displayed on start, can be localized-->
+  <welcome file="welcome.txt" mime-type="text/plain" />
+
+  <pkg-ref id="so.unionkey.bridge" />
+
+  <choices-outline>
+    <line choice="so.unionkey.bridge" />
+  </choices-outline>
+
+  <choice id="so.unionkey.bridge" visible="true" title="UnionKey Bridge Uninstaller">
+    <pkg-ref id="so.unionkey.bridge" />
+  </choice>
+  <pkg-ref id="so.unionkey.bridge" version="VERSION" onConclusion="none">so.unionkey.bridge.uninstall.pkg</pkg-ref>
+
+  <options customize="never" allow-external-scripts="no"/>
+
+</installer-gui-script>
