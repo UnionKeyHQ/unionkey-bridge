@@ -236,8 +236,8 @@ func corsValidator() (OriginValidator, error) {
 		return nil, err
 	}
 
-	// `localhost:8xxx` and `5xxx` are added for easing local development.
-	lregex, err := regexp.Compile(`^https?://localhost:[58][[:digit:]]{3}$`)
+	// Local development uses 3xxx, 5xxx and 8xxx ports.
+	lregex, err := regexp.Compile(`^https?://localhost:[358][[:digit:]]{3}$`)
 	if err != nil {
 		return nil, err
 	}

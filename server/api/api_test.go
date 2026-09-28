@@ -1,8 +1,30 @@
 package api
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"testing"
 )
+
+func TestCORSAllowsOriginlessHealthChecksOnly(t *testing.T) {
+	handler := CORS(func(string) bool { return false })(http.HandlerFunc(
+		func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) },
+	))
+
+	getRequest := httptest.NewRequest(http.MethodGet, "/", nil)
+	getResponse := httptest.NewRecorder()
+	handler.ServeHTTP(getResponse, getRequest)
+	if getResponse.Code != http.StatusOK {
+		t.Fatalf("originless GET: expected %d, got %d", http.StatusOK, getResponse.Code)
+	}
+
+	postRequest := httptest.NewRequest(http.MethodPost, "/", nil)
+	postResponse := httptest.NewRecorder()
+	handler.ServeHTTP(postResponse, postRequest)
+	if postResponse.Code != http.StatusForbidden {
+		t.Fatalf("originless POST: expected %d, got %d", http.StatusForbidden, postResponse.Code)
+	}
+}
 
 // Test the origin validation
 func TestOriginValidator(t *testing.T) {
@@ -26,6 +48,7 @@ func TestOriginValidator(t *testing.T) {
 		{"https://localhost:5000", true},
 		{"http://localhost:5000", true},
 		{"http://localhost:5999", true},
+		{"http://localhost:3011", true},
 		// Other ports denied
 		{"http://localhost", false},
 		{"http://localhost:1234", false},

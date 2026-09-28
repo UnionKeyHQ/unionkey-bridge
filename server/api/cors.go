@@ -31,6 +31,13 @@ const (
 
 func (ch *cors) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	origin := r.Header.Get(corsOriginHeader)
+	// Native desktop health checks do not send a browser Origin header. Allow
+	// only safe read methods in that case; API writes still require an approved
+	// UnionKey, Trezor, or local-development origin.
+	if origin == "" && (r.Method == http.MethodGet || r.Method == http.MethodHead) {
+		ch.h.ServeHTTP(w, r)
+		return
+	}
 
 	if !ch.allowedOriginValidator(origin) {
 		w.WriteHeader(http.StatusForbidden)
