@@ -58,7 +58,7 @@ cp target/so.unionkey.bridge.uninstall.pkg target/installer/payload/Applications
 chmod +x input_files/unionkeyd_darwin_*
 binary="target/installer/payload/Applications/Utilities/UnionKey Bridge/unionkeyd"
 lipo -create input_files/unionkeyd_darwin_amd64 input_files/unionkeyd_darwin_arm64 -output "$binary" || exit 1
-lipo -verify_arch arm64 x86_64 "$binary" || exit 1
+lipo "$binary" -verify_arch arm64 x86_64 || exit 1
 chmod 755 "$binary"
 codesign --verify "$binary" || codesign -f -s - "$binary" || exit 1
 codesign --verify --all-architectures "$binary" || exit 1
