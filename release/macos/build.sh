@@ -56,7 +56,12 @@ chmod +x target/installer/scripts
 cp ./logo.png target/installer/
 cp target/so.unionkey.bridge.uninstall.pkg target/installer/payload/Applications/Utilities/UnionKey\ Bridge/
 chmod +x input_files/unionkeyd_darwin_*
-cp input_files/unionkeyd_darwin_* target/installer/payload/Applications/Utilities/UnionKey\ Bridge/
+binary="target/installer/payload/Applications/Utilities/UnionKey Bridge/unionkeyd"
+lipo -create input_files/unionkeyd_darwin_amd64 input_files/unionkeyd_darwin_arm64 -output "$binary" || exit 1
+lipo -verify_arch arm64 x86_64 "$binary" || exit 1
+chmod 755 "$binary"
+codesign --verify "$binary" || codesign -f -s - "$binary" || exit 1
+codesign --verify --all-architectures "$binary" || exit 1
 # - patch info
 sed -i -e "s/VERSION/$VERSION/g" target/installer/Distribution
 # - build package
