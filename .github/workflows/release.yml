@@ -173,7 +173,7 @@ jobs:
   release-macos:
     if: "!contains(github.ref_name, '/only-') || endsWith(github.ref_name, '/only-macos')"
     name: "release-macos"
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
