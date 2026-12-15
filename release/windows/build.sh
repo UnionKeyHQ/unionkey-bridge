@@ -23,6 +23,7 @@ build_devcon() {
     cd target
     git clone --no-recursive https://github.com/microsoft/Windows-driver-samples.git --branch main --single-branch --filter=blob:none --depth 1 --sparse windows-driver-samples
     cd windows-driver-samples
+    git fetch --depth 1 origin 8ef4a1cacff8c9967d870f9bfdfa8b3f21754a7f
     git checkout 8ef4a1cacff8c9967d870f9bfdfa8b3f21754a7f
     git sparse-checkout set setup/devcon
     git apply ../../devcon_patch_8ef4a1cacff8c9967d870f9bfdfa8b3f21754a7f.patch

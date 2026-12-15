@@ -2,13 +2,16 @@ name: Build Release Package
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   release-linux:
     name: "release-linux"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Populate vars
         id: vars
@@ -22,7 +25,7 @@ jobs:
       - name: Install Dependencies Common
         run: |
           sudo apt update
-          sudo apt install -y --no-install-recommends golang
+          go version
           sudo apt install -y ruby-dev rpm tar xz-utils
           sudo gem i fpm -f --no-document
 
@@ -67,9 +70,9 @@ jobs:
           # zip -rj artifacts.zip artifacts/*
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          name: "${{ github.event.repository.name }}-${{ steps.vars.outputs.bridge_version }}-${{ steps.vars.outputs.build_date }}-${{ steps.vars.outputs.short_hash }}-release-packages"
+          name: "${{ github.event.repository.name }}-${{ steps.vars.outputs.bridge_version }}-${{ steps.vars.outputs.build_date }}-${{ steps.vars.outputs.short_hash }}-${{ github.job }}-packages"
           path: |
             artifacts/*
 
@@ -91,10 +94,10 @@ jobs:
 
   release-windows:
     name: "release-windows"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Populate vars
         id: vars
@@ -135,9 +138,9 @@ jobs:
           # zip -rj artifacts.zip artifacts/*
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          name: "${{ github.event.repository.name }}-${{ steps.vars.outputs.bridge_version }}-${{ steps.vars.outputs.build_date }}-${{ steps.vars.outputs.short_hash }}-release-packages"
+          name: "${{ github.event.repository.name }}-${{ steps.vars.outputs.bridge_version }}-${{ steps.vars.outputs.build_date }}-${{ steps.vars.outputs.short_hash }}-${{ github.job }}-packages"
           path: |
             artifacts/*
 
@@ -162,7 +165,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Populate vars
         id: vars
@@ -199,9 +202,9 @@ jobs:
           # zip -rj artifacts.zip artifacts/*
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          name: "${{ github.event.repository.name }}-${{ steps.vars.outputs.bridge_version }}-${{ steps.vars.outputs.build_date }}-${{ steps.vars.outputs.short_hash }}-release-packages"
+          name: "${{ github.event.repository.name }}-${{ steps.vars.outputs.bridge_version }}-${{ steps.vars.outputs.build_date }}-${{ steps.vars.outputs.short_hash }}-${{ github.job }}-packages"
           path: |
             artifacts/*
 
