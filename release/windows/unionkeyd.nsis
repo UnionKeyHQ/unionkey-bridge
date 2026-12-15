@@ -25,6 +25,14 @@
   !define PAYLOAD_NAME "UnionKey_Bridge"
   ;$(^Name) is used where user can see, like shortcuts, menu entries
   Name "UnionKey Bridge"
+  BrandingText "UnionKey Bridge ${BuildVersion}"
+  VIProductVersion "${BuildVersion}.0"
+  VIAddVersionKey "ProductName" "UnionKey Bridge"
+  VIAddVersionKey "ProductVersion" "${BuildVersion}"
+  VIAddVersionKey "FileVersion" "${BuildVersion}"
+  VIAddVersionKey "FileDescription" "UnionKey Bridge Installer"
+  VIAddVersionKey "CompanyName" "UnionKey Ltd."
+  VIAddVersionKey "LegalCopyright" "UnionKey Ltd. and contributors"
 
   ; Output file name
   OutFile "unionkey-bridge-${BuildVersion}-install.exe"

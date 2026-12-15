@@ -1,3 +1,3 @@
-UnionKey communication bridge installer
+UnionKey Bridge installer
 
 Click "Continue" to install.

@@ -22,7 +22,7 @@ mkdir output
 cp -r uninstaller target/
 mkdir -p target/uninstaller/pkg
 chmod +x target/uninstaller/scripts
-cp ./logo.png target/uninstaller/
+cp ./logo.png target/uninstaller/resources/UnionKey.png
 # - patch info
 sed -i -e "s/VERSION/$VERSION/g" target/uninstaller/Distribution
 # - build package
@@ -53,7 +53,7 @@ cp target/so.unionkey.bridge.uninstall.pkg output/so.unionkey.bridge.uninstall.p
 cp -r installer target/
 mkdir -p target/installer/pkg
 chmod +x target/installer/scripts
-cp ./logo.png target/installer/
+cp ./logo.png target/installer/resources/UnionKey.png
 cp target/so.unionkey.bridge.uninstall.pkg target/installer/payload/Applications/Utilities/UnionKey\ Bridge/
 chmod +x input_files/unionkeyd_darwin_*
 binary="target/installer/payload/Applications/Utilities/UnionKey Bridge/unionkeyd"
