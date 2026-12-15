@@ -417,20 +417,10 @@ FunctionEnd
 Section "$(TRANS_SecCleanupLegacyInstallation)" SecCleanupLegacyInstallation
   SectionIn RO
 
-  ;call legacy uninstaller
-  nsExec::Exec "$PROGRAMFILES32\UnionKey-Bridge\Uninstall.exe /S"
-  nsExec::Exec "$PROGRAMFILES64\UnionKey-Bridge\Uninstall.exe /S"
+  ; Ask once, without enumerating or removing unrelated USB devices.
+  MessageBox MB_OKCANCEL "$(TRANS_PleaseDisconnectUnionKeyDevices)" /SD IDOK IDOK +2
+  Abort
 
-  ; force cleanup just incase
-  nsExec::Exec "taskkill /IM unionkeyd.exe /F"
-  ; using "cmd" and "rmdir/del" instald of built-in commands because "RMDir/Delete" is case sensitive
-  nsExec::Exec '"$sysdir\cmd.exe" /c "rmdir /s /q "$PROGRAMFILES32\UnionKey-Bridge"'
-  nsExec::Exec '"$sysdir\cmd.exe" /c "rmdir /s /q "$PROGRAMFILES64\UnionKey-Bridge"'
-  SetShellVarContext current
-  nsExec::Exec '"$sysdir\cmd.exe" /c "rmdir /s /q "$APPDATA\UNIONKEY-Bridge'
-  SetShellVarContext all
-  nsExec::Exec '"$sysdir\cmd.exe" /c "rmdir /s /q "$SMPROGRAMS\UNIONKEY-Bridge"'
-  nsExec::Exec '"$sysdir\cmd.exe" /c "del /f /q "$SMSTARTUP\UNIONKEY-Bridge.lnk"'
 SectionEnd
 
 Section "$(TRANS_SecUnionKeyBridge)" SecUnionKeyBridge
@@ -473,10 +463,6 @@ Section "$(TRANS_SecDrivers)" SecDrivers
   ${Else}
     File /oname=devcon.exe "./devcon_i386.exe"
   ${EndIf}
-
-  ; Ask once, without enumerating or removing unrelated USB devices.
-  MessageBox MB_OKCANCEL "$(TRANS_PleaseDisconnectUnionKeyDevices)" /SD IDOK IDOK +2
-  Abort
 
   ; Leave shared WinUSB drivers and unrelated USB devices intact.
 
