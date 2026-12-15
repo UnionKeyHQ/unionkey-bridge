@@ -474,41 +474,11 @@ Section "$(TRANS_SecDrivers)" SecDrivers
     File /oname=devcon.exe "./devcon_i386.exe"
   ${EndIf}
 
-  Var /GLOBAL CONTAINS_1
-  Var /GLOBAL CONTAINS_2
-  Var /GLOBAL CMDRESULT
+  ; Ask once, without enumerating or removing unrelated USB devices.
+  MessageBox MB_OKCANCEL "$(TRANS_PleaseDisconnectUnionKeyDevices)" /SD IDOK IDOK +2
+  Abort
 
-  nsExec::Exec '"$INSTDIR\devcon.exe" rescan'
-
-  ${Do}
-    nsExec::ExecToStack '"$INSTDIR\devcon.exe" find *vid_1209*'
-    Pop $0
-    Pop $CMDRESULT
-    ${StrContains} $CONTAINS_1 "No matching devices found." $CMDRESULT
-
-    nsExec::ExecToStack '"$INSTDIR\devcon.exe" find *vid_534c*'
-    Pop $0
-    Pop $CMDRESULT
-    ${StrContains} $CONTAINS_2 "No matching devices found." $CMDRESULT
-
-    ${If} "$CONTAINS_1" == "No matching devices found."
-      ${If} "$CONTAINS_2" == "No matching devices found."
-        ${Break}
-      ${EndIf}
-    ${EndIf}
-
-    MessageBox MB_OK "$(TRANS_PleaseDisconnectUnionKeyDevices)"
-  ${Loop}
-
-  ;--------------------------------
-  DetailPrint "$(TRANS_RemovingDrivers)"
-  nsExec::Exec '"$INSTDIR\devcon.exe" removeall *vid_1209*'
-  nsExec::Exec '"$INSTDIR\devcon.exe" removeall *vid_534c*'
-  nsExec::Exec '"$INSTDIR\devcon.exe" rescan'
-  nsExec::Exec '"$INSTDIR\devcon.exe" dp_find_delete "(Undefined Vendor)" libwdi'
-  nsExec::Exec '"$INSTDIR\devcon.exe" dp_find_delete "SatoshiLabs" libwdi'
-  nsExec::Exec '"$INSTDIR\devcon.exe" dp_find_delete "UnionKey Ltd." libwdi'
-  nsExec::Exec '"$INSTDIR\devcon.exe" rescan'
+  ; Leave shared WinUSB drivers and unrelated USB devices intact.
 
   ;--------------------------------
   DetailPrint "$(TRANS_InstallingDrivers)"
@@ -613,14 +583,7 @@ Section un."$(TRANS_SecUninstall)" SecUninstall
   ExecWait "taskkill /f /im unionkeyd.exe"
 
   ;--------------------------------
-  DetailPrint "$(TRANS_RemovingDrivers)"
-  nsExec::Exec '"$INSTDIR\devcon.exe" removeall *vid_1209*'
-  nsExec::Exec '"$INSTDIR\devcon.exe" removeall *vid_534c*'
-  nsExec::Exec '"$INSTDIR\devcon.exe" rescan'
-  nsExec::Exec '"$INSTDIR\devcon.exe" dp_find_delete "(Undefined Vendor)" libwdi'
-  nsExec::Exec '"$INSTDIR\devcon.exe" dp_find_delete "SatoshiLabs" libwdi'
-  nsExec::Exec '"$INSTDIR\devcon.exe" dp_find_delete "UnionKey Ltd." libwdi'
-  nsExec::Exec '"$INSTDIR\devcon.exe" rescan'
+  ; Leave shared WinUSB drivers and unrelated USB devices intact.
 
   ;--------------------------------
   SetShellVarContext current
