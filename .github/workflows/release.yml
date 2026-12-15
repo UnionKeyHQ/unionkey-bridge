@@ -7,11 +7,16 @@ permissions:
 
 jobs:
   release-linux:
+    if: "!contains(github.ref_name, '/only-') || endsWith(github.ref_name, '/only-linux')"
     name: "release-linux"
     runs-on: ubuntu-22.04
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.20.14"
+          cache: false
 
       - name: Populate vars
         id: vars
@@ -93,11 +98,16 @@ jobs:
       #     filter-code: false
 
   release-windows:
+    if: "!contains(github.ref_name, '/only-') || endsWith(github.ref_name, '/only-windows')"
     name: "release-windows"
     runs-on: ubuntu-22.04
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.20.14"
+          cache: false
 
       - name: Populate vars
         id: vars
@@ -161,11 +171,16 @@ jobs:
       #     filter-code: false
 
   release-macos:
+    if: "!contains(github.ref_name, '/only-') || endsWith(github.ref_name, '/only-macos')"
     name: "release-macos"
     runs-on: macos-latest
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.20.14"
+          cache: false
 
       - name: Populate vars
         id: vars
